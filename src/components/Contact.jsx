@@ -1,11 +1,11 @@
-import { Flex, Heading, Text, Image, Link } from "@chakra-ui/react";
+import { Flex, Heading, SimpleGrid, Text, Image, Link } from "@chakra-ui/react";
 
 import GrEmergency from "../assets/images/Contact/Emergency.png";
 import GrLocation from "../assets/images/Contact/Location.png";
 import GrEmail from "../assets/images/Contact/Email.png";
 import GrWorkingHours from "../assets/images/Contact/WorkingHours.png";
 
-function Contact() {
+function Contact({ grid = false, showHeader = true }) {
   const cards = [
     {
       id: 1,
@@ -60,35 +60,46 @@ function Contact() {
   return (
     <Flex direction="column" align="center" mt="64px" mb="64px">
       {/* HEADER */}
-      <Text
-        color="#159EEC"
-        fontFamily="'Work Sans', sans-serif"
-        fontWeight="700"
-        fontSize="18px"
-        letterSpacing="0.16em"
-        textTransform="uppercase"
-      >
-        Get in touch
-      </Text>
+      {showHeader && (
+        <>
+          <Text
+            color="#159EEC"
+            fontFamily="'Work Sans', sans-serif"
+            fontWeight="700"
+            fontSize="18px"
+            letterSpacing="0.16em"
+            textTransform="uppercase"
+          >
+            Get in touch
+          </Text>
 
-      <Heading
-        fontFamily="'Yeseva One', serif"
-        fontWeight="400"
-        fontSize="32px"
-        color="#1F2B6C"
-        mt="5px"
-      >
-        Contact
-      </Heading>
+          <Heading
+            fontFamily="'Yeseva One', serif"
+            fontWeight="400"
+            fontSize="32px"
+            color="#1F2B6C"
+            mt="5px"
+          >
+            Contact
+          </Heading>
+        </>
+      )}
 
       {/* CARDS */}
-      <Flex mt="64px" gap="20px">
+      <SimpleGrid
+        columns={grid ? 2 : 4}
+        mt="64px"
+        columnGap="20px"
+        rowGap="20px"
+        gap="20px"
+        w={"full"}
+      >
         {cards.map((card) => {
           return (
             <Flex
               key={card.id}
               direction="column"
-              w="233px"
+              // w="233px"
               h="233px"
               borderRadius="5px"
               cursor="pointer"
@@ -105,6 +116,7 @@ function Contact() {
                 h="38px"
                 mt="52px"
                 ml="26px"
+                objectFit={"contain"}
                 _groupHover={{
                   filter: "brightness(0) invert(1)",
                 }}
@@ -131,7 +143,7 @@ function Contact() {
                     href={item.href}
                     ml="26px"
                     fontSize="16px"
-                     color="#1F2B6C"
+                    color="#1F2B6C"
                     _groupHover={{
                       color: "#BFD2F8",
                     }}
@@ -143,7 +155,7 @@ function Contact() {
                     key={i}
                     ml="26px"
                     fontSize="16px"
-                     color="#1F2B6C"
+                    color="#1F2B6C"
                     _groupHover={{
                       color: "#BFD2F8",
                     }}
@@ -155,7 +167,7 @@ function Contact() {
             </Flex>
           );
         })}
-      </Flex>
+      </SimpleGrid>
     </Flex>
   );
 }

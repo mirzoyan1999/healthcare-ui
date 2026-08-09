@@ -39,7 +39,7 @@ const Links1 = [
 
 function Footer() {
   return (
-    <Flex w="100%" justify="center" bg="#1F2B6C" pt="70px">
+    <Flex w="100%" justify="center" bg="#1F2B6C" pt="70px" pb="70px">
       <Flex w="100%" maxW="1200px" direction="column">
         <Flex align="flex-start" justify="space-between" gap="35px">
           <Flex direction="column">

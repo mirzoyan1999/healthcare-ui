@@ -24,7 +24,7 @@ function HomePage() {
         </Flex>
       </Flex>
 
-      <DoctorAppointment />
+      <DoctorAppointment showTitle={false} />
 
       <Flex justify="center">
         <Flex direction="column" align="center" w="80%">

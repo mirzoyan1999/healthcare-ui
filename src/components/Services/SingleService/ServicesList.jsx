@@ -1,24 +1,14 @@
 import { Flex, Image, Text } from "@chakra-ui/react";
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import FreeCheckup from "../../../assets/images/Services/SingleServicesIcons/free-checkup.png";
-import Cardiogram from "../../../assets/images/Services/SingleServicesIcons/cardiogram.png";
-import DnaTesting from "../../../assets/images/Services/SingleServicesIcons/dna-testing.png";
-import BloodBank from "../../../assets/images/Services/SingleServicesIcons/blood-bank.png";
-import Dermalogy from "../../../assets/images/Services/SingleServicesIcons/dermalogy.png";
-import Orthopedic from "../../../assets/images/Services/SingleServicesIcons/orthopedic.png";
+function ServicesList({ services, active, setActive }) {
+  const navigate = useNavigate();
 
-function ServicesList({active, setActive}) {
+  const handleClick = (key) => {
+    setActive(key);
 
-
-  const services = [
-    { title: "Free Checkup", icon: FreeCheckup },
-    { title: "Cardiogram", icon: Cardiogram },
-    { title: "DNA Testing", icon: DnaTesting },
-    { title: "Blood Bank", icon: BloodBank },
-    { title: "Dermalogy", icon: Dermalogy },
-    { title: "Orthopedic", icon: Orthopedic },
-  ];
+    navigate(`/single-service?service=${key}`);
+  };
 
   return (
     <Flex>
@@ -34,8 +24,8 @@ function ServicesList({active, setActive}) {
         {services.map((item, index) => (
           <Flex
             key={item.title}
-            onClick={() => setActive(index)}
-            bg={active === index ? "#1F2B6C" : "transparent"}
+            onClick={() => handleClick(item.key)}
+            bg={active === item.key ? "#1F2B6C" : "transparent"}
             h="80px"
             w="240px"
             pl="32px"
@@ -51,7 +41,7 @@ function ServicesList({active, setActive}) {
               fontWeight="400"
               fontSize="16px"
               lineHeight="140%"
-              color={active === index ? "#BFD2F8" : "#1F2B6C"}
+              color={active === item.key ? "#BFD2F8" : "#1F2B6C"}
             >
               {item.title}
             </Text>

@@ -1,4 +1,5 @@
 import { Flex, Text, Image } from "@chakra-ui/react";
+import { Link } from "react-router-dom";
 
 import Calendar from "../../assets/images/Calendar.png";
 import Team from "../../assets/images/Team.png";
@@ -40,6 +41,8 @@ function Appointment() {
     >
       {cards.map((card, index) => (
         <Flex
+          as={Link}
+          to="/appointment"
           key={index}
           gap="56px"
           justify="center"
